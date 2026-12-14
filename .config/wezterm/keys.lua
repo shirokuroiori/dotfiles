@@ -81,4 +81,46 @@ return {
       wezterm.action.CopyMode 'ClearSelectionMode',
     },
   },
+
+  -- 表示中の画面を右分割の nvim で開いてコピーする（Claude Code の出力の引用など）。
+  -- 見えている範囲（viewport_rows）だけを渡す。折り返しは logical lines で 1 行に戻す。
+  -- この nvim は y がそのままクリップボードに入り、:q でペインごと閉じる。
+  -- GUI 起動の WezTerm は PATH を引き継がないことがあるので nvim は絶対パス
+  -- （nvim 内から呼ばれるコマンド用に下で PATH も補っている）。
+  {
+    key = 'y',
+    mods = 'CTRL|SHIFT',
+    action = wezterm.action_callback(function(window, pane)
+      local dims = pane:get_dimensions()
+      local text = pane:get_logical_lines_as_text(dims.viewport_rows)
+
+      local path = os.tmpname()
+      local f = io.open(path, 'w')
+      if not f then
+        return
+      end
+      f:write(text)
+      f:close()
+
+      window:perform_action(wezterm.action.SplitPane {
+        direction = 'Right',
+        command = {
+          args = {
+            '/opt/homebrew/bin/nvim',
+            '-c', 'normal! G',
+            '-c', 'setlocal buftype=nofile',
+            '-c', 'set clipboard=unnamedplus',
+            -- 読み込み後すぐに一時ファイルを消す（buffer は残るので操作に支障なし）
+            '-c', 'call delete(expand("%"))',
+            path,
+          },
+          -- シェルを経由しないため PATH が GUI の最小構成になる。im-select など
+          -- nvim プラグインが呼ぶ Homebrew のコマンドが見つかるよう補う。
+          set_environment_variables = {
+            PATH = '/opt/homebrew/bin:' .. (os.getenv 'PATH' or '/usr/bin:/bin'),
+          },
+        },
+      }, pane)
+    end),
+  },
 }
