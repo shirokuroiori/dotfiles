@@ -20,7 +20,8 @@ end
 local function build()
   for name in pairs(vim.api.nvim_get_hl(0, {})) do
     local hl = vim.api.nvim_get_hl(0, { name = name, link = false })
-    if hl.fg then
+    -- 枠線は左と上が隣のウィンドウの持ち物なので、暗くすると濃さにムラが出る
+    if hl.fg and name ~= "WinSeparator" then
       hl.fg = blend(hl.fg)
       vim.api.nvim_set_hl(ns, name, hl)
     end
