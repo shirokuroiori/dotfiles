@@ -54,3 +54,12 @@ LazyGitのコミット画面で `y`
 
 ## LSPリネーム（Lspsaga）
 `<leader>rn`
+
+## Claude Code: 入力を保持したままモデル変更
+`<M-p>`（Option+P）
+
+## Claude Code: 入力中のプロンプトを一時退避（stash）
+`<C-s>`（次の送信後に自動で復元）
+
+## Claude Code: 入力中のプロンプトを外部エディタで開く
+`<C-g>`
