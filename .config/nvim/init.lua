@@ -8,6 +8,7 @@ local is_cursor          = vim.env.CURSOR ~= nil
 -- VSCodeやCursor環境でない場合のみプラグインを読み込み
 if not is_vscode and not is_cursor then
   require("config.lazy")
+  require("config.dim-inactive")
 end
 
 require("config.options")

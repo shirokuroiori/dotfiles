@@ -137,6 +137,10 @@ config.max_fps = 120
 --       aaaaaaaaaaaaaaa♻️aaa
 -- color schema
 config.color_scheme = "voltwave"
+
+-- 非アクティブなペインを暗くしてフォーカスを分かりやすくする（既定は 0.9 / 0.8 で、
+-- 暗い背景ではほぼ差が出ない）。nvim 内のウィンドウは nvim/lua/config/dim-inactive.lua が担当。
+config.inactive_pane_hsb = { saturation = 0.6, brightness = 0.5 }
 -- config.window_background_opacity = 0.75
 
 -- macOS の背景ブラーは「文字のコントラストを削る」最大の要因。実測（ハイフンのピーク強度）:
