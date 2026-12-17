@@ -11,14 +11,15 @@ return {
     dependencies = { "mason.nvim", "neovim/nvim-lspconfig", "saghen/blink.cmp" },
     config = function()
       require("mason-lspconfig").setup({
+        -- バージョン固定（新規インストール時に適用。更新時はここも書き換える）
         ensure_installed = {
-          "pyright",
-          "ruff",
-          "ts_ls",
-          "lua_ls",
-          "tailwindcss",
-          "rust_analyzer",
-          "markdown_oxide",
+          "pyright@1.1.408",
+          "ruff@0.15.10",
+          "ts_ls@5.1.3",
+          "lua_ls@3.18.1",
+          "tailwindcss@0.14.29",
+          "rust_analyzer@2026-09-07",
+          "markdown_oxide@v0.25.12",
         },
       })
       local capabilities = require("blink.cmp").get_lsp_capabilities()

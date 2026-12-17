@@ -10,7 +10,7 @@ return {
         ignore_install = {},
         modules = {},
         sync_install = false,
-        auto_install = true,
+        auto_install = false, -- ファイルを開いただけでパーサーを取得・コンパイルさせない（追加は :TSInstall）
         highlight = {
           enable = true,
           additional_vim_regex_highlighting = false,
