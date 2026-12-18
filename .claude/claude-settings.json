@@ -3,7 +3,13 @@
     "deny": [
       "Bash(git push)",
       "Bash(git push:*)",
-      "Bash(git push *)"
+      "Bash(git push *)",
+      "Read(~/.ssh/**)",
+      "Edit(~/.ssh/**)",
+      "Read(~/Documents/**)",
+      "Edit(~/Documents/**)",
+      "Read(~/Downloads/**)",
+      "Edit(~/Downloads/**)"
     ]
   },
   "hooks": {
